@@ -29,16 +29,16 @@ GitHub Actions runs these checks on pushes and pull requests.
 
 ## Data and scope
 
-The M0 through M4 demo needs no credentials. The generator in
+The M0 through M10 demo needs no credentials. The generator in
 `cti/demo.py` uses a fixed seed, TEST-NET-1 (RFC 5737) and reserved
-.example names (RFC 2606). All campaigns and severities are fictional.
+.example names (RFC 2606). Dashboard campaigns and severities are fictional. The separate Enterprise catalog contains published relationships.
 Do not use these indicators for blocking or submit confidential data.
 
 The Streamlit entry point renders the filtered observations in memory.
 The Python module owns generation, filtering and aggregation.
-Planned work includes
+The app also includes
 a knowledge graph, cited RAG, LangGraph workflows,
-approval-gated MCP tools and automated LLM evaluation. By default no live feeds,
+approval-gated MCP tools and automated retrieval evaluation. By default no live feeds,
 model calls or autonomous actions are enabled.
 
 See [Community Cloud setup](docs/deployment.md) and [security guidance](SECURITY.md).
@@ -166,3 +166,11 @@ reference passages to loopback. It accepts a single passage index or abstention.
 Session metrics include model tag, prompt version, token counts and latency.
 There is no paid inference integration. Local compute cost is unmeasured.
 Keep the model setting unset on Community Cloud.
+
+## M10 · Release validation
+
+From the repository root, run `python -m pip check` and
+`python -m scripts.smoke` after the test suite. The Linux smoke script
+loads each page with Streamlit AppTest and prints wall time and process peak
+memory. It neither publishes the app nor connects to a feed or model.
+See [release checks and rollback](docs/deployment.md).

@@ -54,7 +54,7 @@ def build(reviews=()):
 
 
 def neighborhood(graph, root, hops, excluded, limit=24):
-    distances = nx.single_source_shortest_path_length(
+    paths = nx.single_source_shortest_path(
         nx.subgraph_view(
             graph.to_undirected(as_view=True),
             filter_node=lambda n: n == root or graph.nodes[n]["kind"] not in excluded,
@@ -63,7 +63,7 @@ def neighborhood(graph, root, hops, excluded, limit=24):
         cutoff=hops,
     )
     groups = defaultdict(list)
-    for n in sorted(distances, key=lambda n: (distances[n], n)):
+    for n in sorted(paths, key=lambda n: (len(paths[n]), n)):
         if n != root:
             groups[graph.nodes[n]["kind"]].append(n)
     chosen = [root]
@@ -71,13 +71,13 @@ def neighborhood(graph, root, hops, excluded, limit=24):
         for node in batch:
             if len(chosen) >= limit:
                 break
-            if node and any(
-                graph.has_edge(node, k) or graph.has_edge(k, node) for k in chosen
-            ):
-                chosen.append(node)
+            if node:
+                missing = [n for n in paths[node] if n not in chosen]
+                if len(chosen) + len(missing) <= limit:
+                    chosen.extend(missing)
         if len(chosen) >= limit:
             break
-    return graph.subgraph(chosen), len(distances)
+    return graph.subgraph(chosen), len(paths)
 
 
 def export(view):

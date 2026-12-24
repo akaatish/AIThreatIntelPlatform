@@ -23,3 +23,11 @@ def test_bound_model(session):
     response.raw.read.return_value = json.dumps({"response": '{"choice":99}'}).encode()
     with pytest.raises(ValueError):
         rank("T1486")
+
+
+def test_page():
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file("../pages/8_Evaluation.py", default_timeout=30).run()
+    app.button[0].click().run()
+    assert not app.exception and app.metric[0].value == "7 / 7"
