@@ -1,10 +1,20 @@
 # AI Threat Intelligence Platform
 
+[Open the live application](https://ai-threat-intel-platform.streamlit.app/)
+
 Explore 120 synthetic indicators across three fictional campaigns in June 2025.
 Filter the dashboard by time window, type, severity or campaign. Search matches
 literal text in an indicator. Try Domain and relay- to see 40 unique domains
 over the full month. Each daily sighting counts once in the timeline, while
 the inventory and type chart count distinct indicators.
+
+## Platform guide
+
+The 10-page guide covers the architecture, local setup, all eight pages,
+analyst approvals, evaluation, deployment and troubleshooting. It documents
+release `081544c` and includes a checklist for verifying the hosted app.
+
+[Read the PDF](docs/CTI-Guide.pdf) · [Download the editable Word guide](docs/CTI-Guide.docx?raw=true)
 
 ## Run locally
 
