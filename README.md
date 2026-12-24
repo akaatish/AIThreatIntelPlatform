@@ -137,3 +137,10 @@ Try “Which mitigations are recommended for T1486?” or “192.0.2.3”.
 An inverse-document-frequency index ranks the pinned reference and synthetic
 records. The offline generator quotes up to four passages with numbered
 sources. It can miss paraphrases and does not ingest visitor uploads.
+
+## M7 · LangGraph workflow
+
+Triage routes the first four distinct indicators to exact catalog lookup.
+Questions without indicators use reference retrieval. A reporting node assembles
+cited passages or abstains. These deterministic specialists have no shell,
+arbitrary URL access or persistent memory. The execution trace shows the route.
