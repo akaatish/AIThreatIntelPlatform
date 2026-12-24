@@ -130,3 +130,10 @@ path, then check the directed evidence table. The chart samples up to 24 nodes
 across entity types. JSON exports contain the displayed graph and license.
 Synthetic reports connect to the catalog only through the current synthetic
 review on the ATT&CK page. A shared technique does not imply attribution.
+
+## M6 · Cited local analyst
+
+Try “Which mitigations are recommended for T1486?” or “192.0.2.3”.
+An inverse-document-frequency index ranks the pinned reference and synthetic
+records. The offline generator quotes up to four passages with numbered
+sources. It can miss paraphrases and does not ingest visitor uploads.
