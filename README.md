@@ -144,3 +144,12 @@ Triage routes the first four distinct indicators to exact catalog lookup.
 Questions without indicators use reference retrieval. A reporting node assembles
 cited passages or abstains. These deterministic specialists have no shell,
 arbitrary URL access or persistent memory. The execution trace shows the route.
+
+## M8 · MCP approvals
+
+Agent Workflow uses the Python MCP SDK in-process with two local read tools.
+Choose investigate or technique, prepare the request and review its arguments.
+Approval expires in two minutes. Editing arguments cancels it. Rejecting or
+executing consumes it. The last 50 valid decisions stay in session memory
+without query text. This single-user confirmation is not a separate reviewer
+identity, tamper-proof audit log or OS sandbox. No network MCP server runs.
