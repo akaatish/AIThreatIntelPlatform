@@ -29,16 +29,16 @@ GitHub Actions runs these checks on pushes and pull requests.
 
 ## Data and scope
 
-The M0 through M2 demo needs no credentials. The generator in
+The M0 through M3 demo needs no credentials. The generator in
 `cti/demo.py` uses a fixed seed, TEST-NET-1 (RFC 5737) and reserved
 .example names (RFC 2606). All campaigns and severities are fictional.
 Do not use these indicators for blocking or submit confidential data.
 
 The Streamlit entry point renders the filtered observations in memory.
 The Python module owns generation, filtering and aggregation.
-Planned work includes STIX/TAXII 2.1,
+Planned work includes
 MITRE ATT&CK, a knowledge graph, cited RAG, LangGraph workflows,
-approval-gated MCP tools and automated LLM evaluation. No live feeds,
+approval-gated MCP tools and automated LLM evaluation. By default no live feeds,
 model calls or autonomous actions are enabled.
 
 See [Community Cloud setup](docs/deployment.md) and [security guidance](SECURITY.md).
@@ -62,3 +62,31 @@ Confidence starts at 50 for format validation. An exact synthetic match adds
 30 and mentions on multiple lines add 10. This illustrative score does not
 estimate maliciousness. Only catalog matches receive campaign and severity.
 No DNS requests, URL visits, external enrichment or report storage are used.
+
+## M3 · STIX and TAXII 2.1
+
+In IOC Analysis, download STIX 2.1 and open Intelligence Exchange to upload
+the JSON. A built-in sample works offline. Each export creates fresh Indicator
+IDs with equality patterns and the M2 evidence score. Treat these as unverified
+candidates. Review before sharing and preserve source licensing.
+
+Imports use the Python stix2 parser and application checks, not full OASIS
+conformance certification. Supply UTF-8 JSON bundles up to 1 MB with 1–200
+standard objects, explicit 2.1 versions and IDs, and patterns up to 4096
+characters. Custom objects are unsupported. Review the table and original
+fields in the JSON viewer before downloading.
+
+### Optional public TAXII collection
+
+An operator may set CTI_TAXII_OBJECTS_URL in the server environment or as
+a root-level Streamlit secret to one reviewed HTTPS endpoint ending in
+/collections/{collection-id}/objects/. Use a public collection whose license
+allows display and redistribution. Verify its host, DNS and egress policy.
+Never use visitor input, credentials or query parameters for this setting.
+
+Select TAXII and click Read approved collection. The requests-based client
+uses GET only, TLS verification, no redirects and TAXII 2.1 content negotiation.
+It follows next tokens for up to five pages with 50 objects requested per page.
+Oversized or incomplete results fail without a partial download. Results stay
+in session memory and can be downloaded as a new STIX bundle. Discovery,
+authentication and publishing are outside this connector's scope.

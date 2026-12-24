@@ -1,6 +1,8 @@
 import pandas as pd
 import streamlit as st
+from stix2.exceptions import STIXError
 
+from cti.exchange import export_iocs
 from cti.ioc import LIMIT, analyze, exports
 
 SAMPLE = (
@@ -57,4 +59,15 @@ with st.container(horizontal=True):
         json_text,
         "indicators.json",
         "application/json",
+    )
+
+try:
+    candidates = export_iocs(rows)
+except (STIXError, ValueError):
+    st.info(
+        "STIX export requires up to 200 valid indicators with values under 4,001 escaped characters."
+    )
+else:
+    st.download_button(
+        "Download STIX 2.1", candidates, "candidates.json", "application/json"
     )

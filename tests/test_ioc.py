@@ -51,7 +51,7 @@ def test_page():
     app = AppTest.from_file("../pages/2_IOC_Analysis.py", default_timeout=20).run()
     assert not app.exception
     assert [m.value for m in app.metric] == ["5", "6", "3"]
-    assert len(app.get("download_button")) == 2
+    assert len(app.get("download_button")) == 3
     app.text_area[0].input("nothing").run()
     assert app.info and not app.exception and not app.get("download_button")
 
