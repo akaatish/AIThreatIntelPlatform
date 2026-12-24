@@ -9,6 +9,10 @@ st.caption(
 )
 session = st.session_state
 tool = st.selectbox("Tool", TOOLS)
+if tool == "model_select":
+    st.warning(
+        "Approval sends this question and up to four public or synthetic passages to operator-configured Ollama on this server. The model can only select a passage or abstain."
+    )
 query = st.text_input("Question or technique ID", "T1486", max_chars=500)
 if "pending" in session and (session.pending.query, session.pending.tool) != (
     query,

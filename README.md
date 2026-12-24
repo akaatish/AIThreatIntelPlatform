@@ -153,3 +153,16 @@ Approval expires in two minutes. Editing arguments cancels it. Rejecting or
 executing consumes it. The last 50 valid decisions stay in session memory
 without query text. This single-user confirmation is not a separate reviewer
 identity, tamper-proof audit log or OS sandbox. No network MCP server runs.
+
+## M9 · Evaluation and model operations
+
+Run the fixed offline suite from Evaluation or pytest. It checks first-source
+selection, citation inclusion and abstention. These checks do not establish
+semantic accuracy. Model selection is optional and off by default. On a
+trusted local host only, set CTI_OLLAMA_MODEL to an installed local Ollama
+model tag and restart. Use a local-only configuration with cloud forwarding
+disabled. The approved model_select tool sends a question and up to four
+reference passages to loopback. It accepts a single passage index or abstention.
+Session metrics include model tag, prompt version, token counts and latency.
+There is no paid inference integration. Local compute cost is unmeasured.
+Keep the model setting unset on Community Cloud.

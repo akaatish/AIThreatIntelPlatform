@@ -9,10 +9,18 @@ from uuid import uuid4
 from mcp.server.mcpserver import MCPServer
 
 from cti.attack import TECH
+from cti.evaluation import MODEL, rank
 from cti.workflow import run
 
 server = MCPServer("cti-local")
 TOOLS = ("investigate", "technique")
+if MODEL:
+    TOOLS += ("model_select",)
+
+    @server.tool()
+    def model_select(query: str) -> str:
+        """Select from local evidence with the configured loopback model."""
+        return json.dumps(rank(query))
 
 
 @server.tool()
@@ -73,4 +81,6 @@ def decide(session, token, approve):
     event["status"] = "failed"
     output = asyncio.run(invoke(req))
     event["status"] = "completed"
+    if "metrics" in output:
+        event.update(output["metrics"])
     return output
