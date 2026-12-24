@@ -90,6 +90,7 @@ with review:
                             "url": TECH[pick]["url"],
                         }
                     )
+    st.session_state["reviewed_samples"] = audit if source in SAMPLES else []
     mapped = {code for code, _ in approved}
     if approved:
         st.download_button(

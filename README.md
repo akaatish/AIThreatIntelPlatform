@@ -122,3 +122,11 @@ read-only index. No runtime feed requests or new dependencies are required.
 
 © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.
 Keep the [MITRE license and disclaimers](data/MITRE-LICENSE.txt) with redistributed catalog copies.
+
+## M5 · Knowledge graph
+
+Search by name or ID. Explore one to three hops or find an undirected shortest
+path, then check the directed evidence table. The chart samples up to 24 nodes
+across entity types. JSON exports contain the displayed graph and license.
+Synthetic reports connect to the catalog only through the current synthetic
+review on the ATT&CK page. A shared technique does not imply attribution.
