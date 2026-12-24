@@ -57,6 +57,7 @@ else:
     if not bundle:
         st.info("The collection is empty.")
         st.stop()
+st.session_state["exchange_bundle"] = json.dumps(bundle).encode()
 objects = bundle["objects"]
 st.success(f"Parsed {len(objects)} STIX 2.1 objects")
 st.dataframe(

@@ -24,6 +24,7 @@ report = st.text_area("Report", SAMPLE, height=185, max_chars=LIMIT)
 st.caption(
     "Edits refresh results on blur. URLs omit queries and fragments. No indicators are contacted."
 )
+st.session_state["ioc_report"] = report
 rows = analyze(report)
 if not rows:
     st.info(

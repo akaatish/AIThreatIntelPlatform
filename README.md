@@ -29,7 +29,7 @@ GitHub Actions runs these checks on pushes and pull requests.
 
 ## Data and scope
 
-The M0 through M3 demo needs no credentials. The generator in
+The M0 through M4 demo needs no credentials. The generator in
 `cti/demo.py` uses a fixed seed, TEST-NET-1 (RFC 5737) and reserved
 .example names (RFC 2606). All campaigns and severities are fictional.
 Do not use these indicators for blocking or submit confidential data.
@@ -37,7 +37,7 @@ Do not use these indicators for blocking or submit confidential data.
 The Streamlit entry point renders the filtered observations in memory.
 The Python module owns generation, filtering and aggregation.
 Planned work includes
-MITRE ATT&CK, a knowledge graph, cited RAG, LangGraph workflows,
+a knowledge graph, cited RAG, LangGraph workflows,
 approval-gated MCP tools and automated LLM evaluation. By default no live feeds,
 model calls or autonomous actions are enabled.
 
@@ -90,3 +90,35 @@ It follows next tokens for up to five pages with 50 objects requested per page.
 Oversized or incomplete results fail without a partial download. Results stay
 in session memory and can be downloaded as a new STIX bundle. Discovery,
 authentication and publishing are outside this connector's scope.
+
+## M4 · MITRE ATT&CK® Enterprise
+
+Open MITRE ATTACK, choose a synthetic campaign, inspect its evidence and
+correct or approve each suggestion. The Enterprise matrix tab filters by
+tactic, name or ID. Inspect a technique for group, campaign, software,
+mitigation and detection strategy references. The chart counts technique
+memberships, so a technique may appear under several tactics.
+
+Review uses the most recent IOC Analysis text or parsed Intelligence Exchange
+bundle in the current session. Direct STIX upload extracts active attack-pattern
+references only, including MITRE extensions, without full bundle validation.
+A declared reference alone cannot establish observed behavior. Four English
+phrase rules in cti/attack.py are illustrative and can miss context or negation.
+Use the synthetic examples to test them. IP addresses and hashes alone never
+trigger mappings. Review up to 30 suggestions at once. Only approved items
+enter the heatmap and Navigator 4.5 layer. The layer retains the highest
+score per ID and excludes raw text. The separate evidence download includes
+excerpts of up to 500 characters. Review before sharing. Save downloads
+before switching sources or leaving the page as reviews are session-only.
+
+### Catalog provenance
+
+The offline index is a derived subset of the official
+[Enterprise v18.1 STIX collection](https://github.com/mitre-attack/attack-stix-data/blob/master/enterprise-attack/enterprise-attack-18.1.json).
+Download that file and run `python scripts/build_attack.py enterprise-attack-18.1.json`
+from the repository root. The script verifies the pinned SHA-256 digest,
+excludes deprecated and revoked entries and projects relationships into a
+read-only index. No runtime feed requests or new dependencies are required.
+
+© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.
+Keep the [MITRE license and disclaimers](data/MITRE-LICENSE.txt) with redistributed catalog copies.
